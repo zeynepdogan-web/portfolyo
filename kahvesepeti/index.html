@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kahve Köşesi</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #49352a;
+}
+
+.ust {
+    background: #6f4436;
+    color: white;
+    padding: 20px;
+}
+
+.kap {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.sepet {
+    margin-top: 15px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #9b6b53;
+    color: white;
+}
+
+button:hover {
+    background: #704632;
+}
+
+.filtreler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filtre.aktif {
+    background: #d18c69;
+}
+
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.kart {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.kart h3 {
+    color: #754b37;
+}
+
+.kart p {
+    line-height: 1.5;
+}
+
+.detay {
+    display: none;
+    background: #fff0e5;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.kutu {
+    margin-top: 40px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+#form {
+    display: flex;
+    gap: 10px;
+}
+
+#yeni {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d5b7a5;
+    border-radius: 8px;
+}
+
+#uyari {
+    color: #c0392b;
+    display: none;
+}
+
+#liste {
+    padding: 0;
+    list-style: none;
+}
+
+#liste li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    background: #fff5ed;
+    border-radius: 8px;
+}
+
+#liste li.tamam {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.alt-cubuk {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gizli {
+    display: none !important;
+}
+
+@media(max-width: 500px) {
+    #form {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="ust">
+<div class="kap">
+<span class="logo">☕ Kahve Köşesi</span>
+
+<div class="sepet">
+<span>Sepet: <span id="adet">0</span> ürün</span>
+<span>Toplam: <span id="toplam">0</span> TL</span>
+<span id="son-urun"></span>
+<span id="kargo-mesaj"></span>
+<button id="temizle" type="button">Temizle</button>
+</div>
+</div>
+</header>
+
+<main class="kap">
+
+<h2>Menümüz ☕</h2>
+
+<div class="filtreler">
+<button class="filtre aktif" data-kategori="hepsi">Hepsi</button>
+<button class="filtre" data-kategori="icecek">İçecekler</button>
+<button class="filtre" data-kategori="tatli">Tatlılar</button>
+<button id="hepsini-kapat">Hepsini Kapat</button>
+</div>
+
+<div class="kartlar">
+
+<article class="kart" data-kategori="icecek" data-fiyat="60">
+<h3>Espresso</h3>
+<p>60 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Çift shot, 30 ml.</p>
+</article>
+
+<article class="kart" data-kategori="icecek" data-fiyat="85">
+<h3>Latte</h3>
+<p>85 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Tek shot espresso ve 200 ml süt.</p>
+</article>
+
+<article class="kart" data-kategori="icecek" data-fiyat="65">
+<h3>Türk Kahvesi</h3>
+<p>65 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Orta şekerli, lokum ile servis edilir.</p>
+</article>
+
+<article class="kart" data-kategori="icecek" data-fiyat="70">
+<h3>Filtre Kahve</h3>
+<p>70 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Günün çekirdeğinden, 250 ml.</p>
+</article>
+
+<article class="kart" data-kategori="tatli" data-fiyat="110">
+<h3>Cheesecake</h3>
+<p>110 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Frambuaz soslu, bir dilim.</p>
+</article>
+
+<article class="kart" data-kategori="tatli" data-fiyat="95">
+<h3>Brownie</h3>
+<p>95 TL</p>
+<button class="ekle">Sepete Ekle</button>
+<button class="detay-dugme">Detay</button>
+<p class="detay">Cevizli, sıcak servis edilir.</p>
+</article>
