@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isparta Gülleri | Gülün Başkenti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #e7a0b2;
+    --dark: #6e263e;
+    --cream: #fff8f5;
+    --rose: #a84661;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: #49313a;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(255,248,245,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 20px #6e263e12;
+}
+
+nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #583542;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: #d16d8c;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    border: none;
+    background: none;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(48,12,28,.77), rgba(48,12,28,.15)),
+    url('https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 9%;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1.3s ease;
+}
+
+.hero-small {
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: #ffd3df;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #f6b8ca;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 2;
+    color: #fff0f3;
+    max-width: 540px;
+    margin-bottom: 35px;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 15px 32px;
+    background: #e69aaf;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: white;
+    color: var(--dark);
+    transform: translateY(-4px);
+}
+
+/* GENERAL */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title small {
+    color: #c16c86;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    color: var(--dark);
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: #90727c;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-img img {
+    width: 100%;
+    height: 490px;
+    object-fit: cover;
+    border-radius: 180px 180px 15px 15px;
+    box-shadow: 20px 20px 0 #f3dce2;
+}
+
+.about-text small {
+    color: #c16c86;
+    letter-spacing: 3px;
+}
+
+.about-text h2 {
+    color: var(--dark);
+    font-size: 43px;
+    margin: 18px 0;
+}
+
+.about-text p {
+    line-height: 2.1;
+    color: #806b72;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.about-info {
+    display: flex;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.info strong {
+    display: block;
+    font-family: 'Playfair Display';
+    font-size: 30px;
+    color: #bc627e;
+}
+
+.info span {
+    font-size: 12px;
+    color: #8e7780;
+}
+
+/* HISTORY */
+
+.history {
+    background: #f8e9ed;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.history-card {
+    background: white;
+    padding: 35px 27px;
+    border-radius: 15px;
+    transition: .4s;
+    border-bottom: 4px solid transparent;
+}
+
+.history-card:hover {
+    transform: translateY(-10px);
+    border-color: #d88da3;
+    box-shadow: 0 15px 35px #a8466115;
+}
+
+.history-card .icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.history-card h3 {
+    color: var(--dark);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.history-card p {
+    color: #89757d;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* HARVEST */
+
+.harvest {
+    background: white;
+}
+
+.harvest-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.harvest-content img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.harvest-text h2 {
+    color: var(--dark);
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.harvest-text p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #806b72;
+    margin-bottom: 20px;
+}
+
+.harvest-list {
+    list-style: none;
+}
+
+.harvest-list li {
+    margin: 15px 0;
+    color: #a44d69;
+    font-size: 14px;
+}
+
+/* PRODUCTS */
+
+.products {
+    background: #fff7f5;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px #6e263e0b;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #8c747c;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* GALLERY */
+
+.gallery {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+    filter: brightness(.85);
+}
+
+/* FACTS */
+
+.facts {
+    background: linear-gradient(120deg, #702b43, #b75c79);
+    color: white;
+    text-align: center;
+}
+
+.facts h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.facts p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2;
+    font-size: 14px;
+    color: #fce5ec;
+}
+
+.fact-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.fact-box {
+    padding: 25px;
+    border: 1px solid #ffffff45;
+    border-radius: 12px;
+}
+
+.fact-box strong {
+    font-size: 35px;
+    font-family: 'Playfair Display';
+    color: #ffc5d5;
+}
+
+.fact-box span {
+    display: block;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: #fff7f5;
+}
+
+.contact h2 {
+    font-size: 40px;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #8d727b;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #4d1c2e;
+    padding: 45px 20px;
+    color: white;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 30px;
+    color: #f2b0c2;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #e9cbd4;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #b95777;
+    color: white;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    z-index: 500;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: #fff8f5;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about,
+    .harvest-content {
+        grid-template-columns: 1fr;
+    }
+
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero {
+        min-height: 650px;
+    }
+
+    .product-grid,
+    .gallery-grid,
+    .fact-boxes {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2,
+    .about-text h2 {
+        font-size: 33px;
+    }
+
+    .about-info {
+        gap: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">ISPARTA<span> ROSE</span> 🌹</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul id="menu">
+        <li><a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a></li>
+        <li><a href="#hakkinda" onclick="closeMenu()">Hakkında</a></li>
+        <li><a href="#tarih" onclick="closeMenu()">Tarihçe</a></li>
+        <li><a href="#hasat" onclick="closeMenu()">Gül Hasadı</a></li>
+        <li><a href="#urunler" onclick="closeMenu()">Ürünler</a></li>
+        <li><a href="#galeri" onclick="closeMenu()">Galeri</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- ANA SAYFA -->
+
+<section class="hero" id="anasayfa">
+<div class="hero-content">
+    <div class="hero-small">GÜLÜN BAŞKENTİNE HOŞ GELDİNİZ</div>
+
+    <h1>Isparta'nın<br><span>Gül Kokulu</span><br>Hikâyesi</h1>
+
+    <p>
+    Güzelliği, kokusu ve eşsiz doğasıyla Isparta...
+    Dünyaca tanınan yağ gülüyle Türkiye'nin gül bahçesi.
+    Bir çiçekten çok daha fazlası olan bu eşsiz mirası keşfedin.
+    </p>
+
+    <a href="#hakkinda" class="main-btn">Keşfet →</a>
+</div>
+</section>
+
+<!-- HAKKINDA -->
+
+<section id="hakkinda">
+<div class="about">
+
+    <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Gül ve çiçekler">
+    </div>
+
+    <div class="about-text">
+        <small>ISPARTA'NIN DOĞAL MİRASI</small>
+        <h2>Bir Şehir, Binlerce Gül...</h2>
+
+        <p>
+        Isparta, Türkiye'nin gülleriyle ünlü şehirlerinden biridir.
+        Özellikle Rosa damascena olarak bilinen Isparta yağ gülü,
+        kendine özgü kokusu ve kalitesiyle dikkat çeker.
+        </p>
+
+        <p>
+        Gül yetiştiriciliği şehrin kültüründe, ekonomisinde
+        ve günlük yaşamında önemli bir yere sahiptir.
+        Her yıl gül mevsiminde tarlalar pembe bir güzelliğe bürünür.
+        </p>
+
+        <div class="about-info">
+            <div class="info">
+                <strong>🌹</strong>
+                <span>Yağ Gülü</span>
+            </div>
+
+            <div class="info">
+                <strong>🌸</strong>
+                <span>Doğal Güzellik</span>
+            </div>
+
+            <div class="info">
+                <strong>♡</strong>
+                <span>Kültürel Miras</span>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- TARİHÇE -->
+
+<section class="history" id="tarih">
+
+<div class="section-title">
+    <small>GEÇMİŞTEN GÜNÜMÜZE</small>
+    <h2>Isparta Gülünün Tarihi</h2>
+    <p>Gül yetiştiriciliğinin geçmişten bugüne uzanan yolculuğu.</p>
+</div>
+
+<div class="history-grid">
+
+    <div class="history-card">
+        <div class="icon">🌱</div>
+        <h3>Başlangıç</h3>
+        <p>
+        Isparta'da yağ gülü yetiştiriciliğinin
+        19. yüzyılın sonlarında yaygınlaşmaya
+        başladığı kabul edilir.
+        </p>
+    </div>
+
+    <div class="history-card">
+        <div class="icon">🌹</div>
+        <h3>Gelişim</h3>
+        <p>
+        Zamanla gül üretimi gelişmiş, gül yağı
+        üretimi ve ticareti bölgenin önemli
+        ekonomik faaliyetlerinden biri olmuştur.
+        </p>
+    </div>
+
+    <div class="history-card">
+        <div class="icon">✨</div>
+        <h3>Günümüz</h3>
+        <p>
+        Günümüzde Isparta, gül ürünleri ve
+        kozmetik sanayisiyle Türkiye'nin
+        önemli gül üretim merkezlerinden biridir.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- HASAT -->
+
+<section class="harvest" id="hasat">
+
+<div class="section-title">
+    <small>DOĞADAN GELEN EMEK</small>
+    <h2>Gül Hasadı</h2>
+    <p>Her damla gül yağının arkasında büyük bir emek var.</p>
+</div>
+
+<div class="harvest-content">
+
+    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=85" alt="Pembe güller">
+
+    <div class="harvest-text">
+        <h2>Güneş Doğmadan Başlayan Bir Gelenek</h2>
+
+        <p>
+        Isparta'da gül hasadı genellikle ilkbahar sonu ve
+        yaz başında gerçekleşir. Yağ gülü çiçekleri,
+        kokularının ve kalitelerinin korunması için
+        sabahın erken saatlerinde toplanır.
+        </p>
+
+        <p>
+        Toplanan güller, gül yağı ve gül suyu üretiminde
+        kullanılmak üzere işlenir. Bu süreç, geleneksel
+        üretim bilgisinin modern yöntemlerle buluştuğu
+        özel bir yolculuktur.
+        </p>
+
+        <ul class="harvest-list">
+            <li>🌸 Mevsiminde çiçeklerin toplanması</li>
+            <li>🌸 Güllerin özenle ayrıştırılması</li>
+            <li>🌸 Damıtma işlemiyle gül yağı elde edilmesi</li>
+            <li>🌸 Doğal gül ürünlerinin hazırlanması</li>
+        </ul>
+    </div>
+
+</div>
+</section>
+
+<!-- ÜRÜNLER -->
+
+<section class="products" id="urunler">
+
+<div class="section-title">
+    <small>GÜLÜN BİRBİRİNDEN GÜZEL HÂLLERİ</small>
+    <h2>Isparta'nın Gül Ürünleri</h2>
+    <p>Bir çiçekten elde edilen birbirinden özel ürünler.</p>
+</div>
+
+<div class="product-grid">
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=600&q=85" alt="Parfüm">
+        <div class="product-info">
+            <h3>Gül Yağı</h3>
+            <p>Gül çiçeklerinin damıtılmasıyla elde edilen, parfüm ve kozmetik sektöründe kullanılan değerli bir üründür.</p>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=85" alt="Kozmetik ürün">
+        <div class="product-info">
+            <h3>Gül Suyu</h3>
+            <p>Gülün hoş kokusunu taşıyan, kozmetik ve kişisel bakım alanında kullanılan geleneksel bir üründür.</p>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=85" alt="Kozmetik">
+        <div class="product-info">
+            <h3>Gül Kremleri</h3>
+            <p>Gül özleri kullanılarak hazırlanan çeşitli cilt bakım ürünleridir.</p>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=85" alt="Güzellik ürünleri">
+        <div class="product-info">
+            <h3>Gül Parfümü</h3>
+            <p>Gülün kendine özgü kokusunu taşıyan, parfüm dünyasının özel ürünlerinden biridir.</p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- GALERİ -->
+
+<section class="gallery" id="galeri">
+
+<div class="section-title">
+    <small>GÖRSEL BİR YOLCULUK</small>
+    <h2>Gül Bahçelerinden Kareler</h2>
+    <p>Isparta'nın büyüleyici gül dünyasından görüntüler.</p>
+</div>
+
+<div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=700&q=85" alt="Gül bahçesi">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="Renkli çiçekler">
+    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=85" alt="Pembe gül">
+    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85" alt="Doğa">
+    <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=700&q=85" alt="Çiçekler">
+    <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=85" alt="Bitkiler">
+</div>
+</section>
+
+<!-- BİLGİLER -->
+
+<section class="facts">
+
+    <h2>Gül Hakkında İlginç Bilgiler</h2>
+
+    <p>
+    Isparta gülü yalnızca güzel kokusuyla değil,
+    ekonomik, kültürel ve endüstriyel değeriyle de
+    dikkat çeker.
+    </p>
+
+    <div class="fact-boxes">
+
+        <div class="fact-box">
+            <strong>🌹</strong>
+            <span>Isparta'nın simgelerinden biridir.</span>
+        </div>
+
+        <div class="fact-box">
+            <strong>🧴</strong>
+            <span>Parfüm ve kozmetik üretiminde kullanılır.</span>
+        </div>
+
+        <div class="fact-box">
+            <strong>🌸</strong>
+            <span>Gül mevsimi bölge turizmine katkı sağlar.</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- İLETİŞİM -->
+
+<section class="contact" id="iletisim">
+
+    <h2>Gül Kokulu Isparta'yı Keşfedin</h2>
+
+    <p>
+    Doğanın güzelliğini, geleneksel üretimi ve
+    gülün eşsiz dünyasını tanımak için
+    Isparta'nın gül kültürünü keşfedin.
+    </p>
+
+    <a href="#anasayfa" class="main-btn">Yukarı Çık ↑</a>
+
+</section>
+
+<footer>
+    <h2>ISPARTA ROSE 🌹</h2>
+    <p>Gülün başkenti Isparta'ya sevgiyle...</p>
+    <p>© 2026 Isparta Gülleri | Tüm Hakları Saklıdır.</p>
+</footer>
+
+<a href="#anasayfa" class="top">↑</a>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("menu").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
