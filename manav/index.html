@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bereket Manav</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f9f2;
+    color: #304b35;
+}
+
+header {
+    background: #286b3c;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b5e68c;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b5e68c;
+}
+
+.hero {
+    background: linear-gradient(120deg, #d7edc8, #a9d69b);
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 39px;
+    color: #245d31;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #286b3c;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #194c2a;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #286b3c;
+    font-size: 29px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px #dce8d7;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.product h3 {
+    margin: 12px 0;
+    color: #286b3c;
+}
+
+.price {
+    color: #e17b26;
+    font-weight: bold;
+    font-size: 19px;
+    margin: 12px;
+}
+
+.product button {
+    background: #3c8b4d;
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #245d31;
+}
+
+.campaign {
+    background: #e1f0d7;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.campaign h2 {
+    color: #286b3c;
+    margin-bottom: 12px;
+}
+
+.contact {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 2;
+    box-shadow: 0 3px 10px #dce8d7;
+}
+
+footer {
+    background: #245d31;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+#sepet {
+    background: #e4f1df;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+#sepet h3 {
+    margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍏 Bereket <span>Manav</span></div>
+
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#meyveler">Meyveler</a>
+        <a href="#sebzeler">Sebzeler</a>
+        <a href="#kampanya">Kampanyalar</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="#sepet">🛒 Sepet</a>
+    </nav>
+</header>
+
+<section class="hero" id="anasayfa">
+    <h1>Doğallık Kapınıza Gelsin!</h1>
+    <p>Her gün taze meyve ve sebzeler, Bereket Manav'da!</p>
+    <a href="#meyveler" class="btn">Ürünleri İncele</a>
+</section>
+
+<div class="container" id="meyveler">
+
+<h2 class="section-title">🍎 Taze Meyveler</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400" alt="Elma">
+<h3>Elma</h3>
+<p>Taze ve doğal kırmızı elma.</p>
+<div class="price">45 TL / Kg</div>
+<button onclick="ekle('Elma',45)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400" alt="Muz">
+<h3>Muz</h3>
+<p>Lezzetli ve olgun muzlar.</p>
+<div class="price">65 TL / Kg</div>
+<button onclick="ekle('Muz',65)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.migrosone.com/sanalmarket/product/27081000/27081000-7e292e-1650x1650.jpg" alt="Çilek">
+<h3>Çilek</h3>
+<p>Tatlı ve taze çilekler.</p>
+<div class="price">90 TL / Kg</div>
+<button onclick="ekle('Çilek',90)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=400" alt="Portakal">
+<h3>Portakal</h3>
+<p>Bol sulu taze portakal.</p>
+<div class="price">40 TL / Kg</div>
+<button onclick="ekle('Portakal',40)">Sepete Ekle</button>
+</div>
+
+</div>
+</div>
+
+<div class="container" id="sebzeler">
+
+<h2 class="section-title">🥕 Taze Sebzeler</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400" alt="Domates">
+<h3>Domates</h3>
+<p>Dalından taze domates.</p>
+<div class="price">35 TL / Kg</div>
+<button onclick="ekle('Domates',35)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400" alt="Salatalık">
+<h3>Salatalık</h3>
+<p>Çıtır ve taze salatalık.</p>
+<div class="price">30 TL / Kg</div>
+<button onclick="ekle('Salatalık',30)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400" alt="Patates">
+<h3>Patates</h3>
+<p>Yemeklik kaliteli patates.</p>
+<div class="price">25 TL / Kg</div>
+<button onclick="ekle('Patates',25)">Sepete Ekle</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=400" alt="Havuç">
+<h3>Havuç</h3>
+<p>Taze ve doğal havuç.</p>
+<div class="price">30 TL / Kg</div>
+<button onclick="ekle('Havuç',30)">Sepete Ekle</button>
+</div>
+
+</div>
+</div>
+
+<div class="container" id="kampanya">
+<div class="campaign">
+<h2>🌿 Haftanın Kampanyası!</h2>
+<p>Seçili meyve ve sebzelerde özel indirim fırsatları.</p>
+<br>
+<a href="#meyveler" class="btn">Alışverişe Başla</a>
+</div>
+</div>
+
+<div class="container" id="sepet">
+<h2>🛒 Alışveriş Sepetim</h2>
+<br>
+<div id="urunler">Sepetiniz şu anda boş.</div>
+<br>
+<h3 id="toplam">Toplam: 0 TL</h3>
+<br>
+<button class="btn" onclick="temizle()">Sepeti Temizle</button>
+</div>
+
+<div class="container" id="iletisim">
+<h2 class="section-title">📞 İletişim</h2>
+
+<div class="contact">
+<p>📍 Adres: Merkez Mahallesi, Türkiye</p>
+<p>📞 Telefon: 0555 123 45 67</p>
+<p>✉️ E-posta: manavzeynep@gmail.com</p>
+<p>🕒 Çalışma Saatleri: 08.00 - 21.00</p>
+</div>
+</div>
+
+<footer>
+<h3>🍏 Bereket Manav</h3>
+<p>Tazelik ve doğallığın adresi!</p>
+<br>
+<p>© 2026 Bereket Manav - Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+let sepet = [];
+
+function ekle(ad, fiyat) {
+    sepet.push({ad: ad, fiyat: fiyat});
+    guncelle();
+    alert(ad + " sepete eklendi!");
+}
+
+function guncelle() {
+    let alan = document.getElementById("urunler");
+    let toplam = 0;
+
+    if (sepet.length === 0) {
+        alan.innerHTML = "Sepetiniz şu anda boş.";
+    } else {
+        alan.innerHTML = "";
+
+        sepet.forEach(function(urun, index) {
+            toplam += urun.fiyat;
+
+            alan.innerHTML +=
+            "<p>" + urun.ad + " - " + urun.fiyat +
+            " TL <button onclick='sil(" + index +
+            ")'>Sil</button></p>";
+        });
+    }
+
+    document.getElementById("toplam").innerHTML =
+    "Toplam: " + toplam + " TL";
+}
+
+function sil(index) {
+    sepet.splice(index, 1);
+    guncelle();
+}
+
+function temizle() {
+    sepet = [];
+    guncelle();
+}
+</script>
+
+</body>
+</html>
